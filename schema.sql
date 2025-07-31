@@ -20,7 +20,7 @@ CREATE TABLE IF NOT EXISTS profiles (
 );
 
 -- 系统设置表
--- 存储系统配置信息
+-- 存储系统配置信息，使用 key-value 结构
 CREATE TABLE IF NOT EXISTS settings (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL,
