@@ -19,7 +19,7 @@ const isMigrating = ref(false);
 const settings = ref({});
 
 // 调试相关状态
-const debugUrl = ref('https://sub.example.com/api/v1/client/subscribe?token=00000000000000000000000000000000');
+const debugUrl = ref('');
 const debugLoading = ref(false);
 const debugResult = ref('');
 
