@@ -113,4 +113,16 @@ describe('Quantumult X 内置生成器', () => {
         expect(parsed.some(node => node.protocol === 'tuic')).toBe(true);
         expect(parsed.some(node => node.protocol === 'anytls')).toBe(true);
     });
+
+    it('should emit Quantumult X compatible vless reality syntax', () => {
+        const generated = generateBuiltinQuanxConfig([
+            'vless://aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee@198.51.100.7:65043?security=reality&sni=addons.mozilla.org&pbk=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA&sid=0123456789abcdef&type=tcp#Gcp%20SG'
+        ].join('\n'));
+
+        expect(generated).toContain('vless=198.51.100.7:65043, password=aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee, method=none, obfs=over-tls, obfs-host=addons.mozilla.org, reality-base64-pubkey=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA, reality-hex-shortid=0123456789abcdef');
+        expect(generated).toContain('tag=');
+        expect(generated).not.toContain('reality-public-key=');
+        expect(generated).not.toContain('tls-host=addons.mozilla.org');
+        expect(generated).not.toContain('over-tls=true');
+    });
 });
