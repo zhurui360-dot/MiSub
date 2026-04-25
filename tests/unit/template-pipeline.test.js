@@ -246,7 +246,7 @@ custom_proxy_group=TestGroup`, {
         expect(surgeRendered).not.toContain('reality=true');
     });
 
-    it('should render QuanX hysteria2 tuic and anytls syntax', () => {
+    it('should render QuanX tuic and anytls syntax while skipping unsupported hysteria2', () => {
         const quanxRendered = renderQuanxFromIniTemplate(`
 [Proxy]
 custom_proxy_group=TestGroup`, {
@@ -258,7 +258,7 @@ custom_proxy_group=TestGroup`, {
             targetFormat: 'quanx'
         });
 
-        expect(quanxRendered).toContain('hysteria2=198.51.100.8:11416, password=eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee, tls-host=www.bing.com, tls-verification=false, tag=🌍 HY2-QX');
+        expect(quanxRendered).not.toContain('hysteria2=');
         expect(quanxRendered).toContain('tuic=198.51.100.8:39689, eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee, eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee, sni=www.bing.com, congestion-controller=bbr, udp-relay=native, alpn=h3, tls-verification=false, tag=🌍 TUIC-QX');
         expect(quanxRendered).toContain('anytls=156.239.232.67:443, password=9d6c62f6-e38d-4146-ab3e-d40568555f89, sni=xkhkfree.99887766.best, alpn=h2,h3, tls-verification=false, tag=🌍 AnyTLS-QX');
     });
