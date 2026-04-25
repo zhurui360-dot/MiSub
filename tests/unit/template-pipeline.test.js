@@ -258,7 +258,7 @@ custom_proxy_group=TestGroup`, {
             targetFormat: 'quanx'
         });
 
-        expect(quanxRendered).toContain('hysteria2=198.51.100.8:11416, password=eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee, sni=www.bing.com, tls-verification=false, tag=🌍 HY2-QX');
+        expect(quanxRendered).toContain('hysteria2=🌍 HY2-QX, 198.51.100.8, 11416, eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee, sni=www.bing.com, tls-verification=false');
         expect(quanxRendered).toContain('tuic=198.51.100.8:39689, eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee, eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee, sni=www.bing.com, congestion-controller=bbr, udp-relay=native, alpn=h3, tls-verification=false, tag=🌍 TUIC-QX');
         expect(quanxRendered).toContain('anytls=156.239.232.67:443, password=9d6c62f6-e38d-4146-ab3e-d40568555f89, sni=xkhkfree.99887766.best, alpn=h2,h3, tls-verification=false, tag=🌍 AnyTLS-QX');
     });
