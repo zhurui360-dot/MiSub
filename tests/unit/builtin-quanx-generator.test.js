@@ -125,4 +125,13 @@ describe('Quantumult X 内置生成器', () => {
         expect(generated).not.toContain('tls-host=addons.mozilla.org');
         expect(generated).not.toContain('over-tls=true');
     });
+
+    it('should avoid obfs-uri when xhttp is mapped to over-tls for QuanX', () => {
+        const generated = generateBuiltinQuanxConfig([
+            'vless://bbbbbbbb-cccc-4ddd-8eee-ffffffffffff@cf.example.com:443?type=xhttp&path=%2Fargo&xhttp-host=uk.xxxxxxxxxxxxx.xxx.kg&host=uk.xxxxxxxxxxxxx.xxx.kg&security=tls&sni=uk.xxxxxxxxxxxxx.xxx.kg&allowInsecure=1#UK-Argo-XHTTP'
+        ].join('\n'));
+
+        expect(generated).toContain('vless=cf.example.com:443, password=bbbbbbbb-cccc-4ddd-8eee-ffffffffffff, method=none, obfs=over-tls, obfs-host=uk.xxxxxxxxxxxxx.xxx.kg');
+        expect(generated).not.toContain('obfs-uri=/argo');
+    });
 });
