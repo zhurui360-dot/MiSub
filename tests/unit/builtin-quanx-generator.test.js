@@ -174,4 +174,14 @@ describe('Quantumult X 内置生成器', () => {
         expect(line).not.toContain('over-tls=true');
         expect(line).not.toContain('tls-host=');
     });
+
+    it('should render Shadowsocks v2ray-plugin TLS websocket as wss without over-tls', () => {
+        const generated = generateBuiltinQuanxConfig('ss://YWVzLTEyOC1nY206ZmZmZmZmZmYtZmZmZi00ZmZmLThmZmYtZmZmZmZmZmZmZmZm@198.51.100.9:444?plugin=v2ray-plugin%3Bmode%3Dwebsocket%3Bhost%3Dfofo.example.com%3Bpath%3D%2Fproxyip%3Dproxyip.cmliussss.net%3Fenc%3Daes-128-gcm%3Bmux%3Dfalse%3Btls#DE');
+        const line = generated.split('\n').find(item => item.startsWith('shadowsocks='));
+
+        expect(line).toBe('shadowsocks=198.51.100.9:444, method=aes-128-gcm, password=ffffffff-ffff-4fff-8fff-ffffffffffff, obfs=wss, obfs-uri=/proxyip=proxyip.cmliussss.net?enc=aes-128-gcm, obfs-host=fofo.example.com, tag=🇩🇪 DE');
+        expect(line).not.toContain('obfs=ws,');
+        expect(line).not.toContain('over-tls=true');
+    });
+
 });
