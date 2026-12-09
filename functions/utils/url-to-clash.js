@@ -1157,7 +1157,8 @@ function parseSnellUrl(url) {
         if (!psk) psk = params.get('psk') || params.get('password') || '';
 
         const proxy = { name: name || `Snell-${server}`, type: 'snell', server, port, psk };
-        const version = params.get('version');
+        // Shadowrocket 导出风格用 v=3，标准风格用 version=3，两个都收
+        const version = params.get('version') || params.get('v');
         if (version) proxy.version = parseInt(version);
         const reuse = params.get('reuse');
         if (reuse !== null) proxy.reuse = reuse === 'true';
