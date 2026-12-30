@@ -17,6 +17,11 @@ const REGION_DISPLAY_CONFIG = {
     俄罗斯: { flag: '🇷🇺', name: '俄国节点' },
     印度: { flag: '🇮🇳', name: '印度节点' },
     土耳其: { flag: '🇹🇷', name: '土耳其节点' },
+    马来西亚: { flag: '🇲🇾', name: '马来西亚节点' },
+    泰国: { flag: '🇹🇭', name: '泰国节点' },
+    越南: { flag: '🇻🇳', name: '越南节点' },
+    菲律宾: { flag: '🇵🇭', name: '菲律宾节点' },
+    印尼: { flag: '🇮🇩', name: '印尼节点' },
 };
 
 export const REGION_GROUP_PATTERNS = [
@@ -33,6 +38,11 @@ export const REGION_GROUP_PATTERNS = [
     { name: '🇪🇸 西班牙节点', pattern: /西班牙|ES|Spain/i },
     { name: '🇳🇱 荷兰节点', pattern: /荷兰|NL|Netherlands/i },
     { name: '🇦🇺 澳洲节点', pattern: /澳|AU|Australia/i },
+    { name: '🇲🇾 马来西亚节点', pattern: /马来西亚|\bMY\b|Malaysia|Kuala Lumpur|吉隆坡/i },
+    { name: '🇹🇭 泰国节点', pattern: /泰国|\bTH\b|Thailand|Bangkok|曼谷/i },
+    { name: '🇻🇳 越南节点', pattern: /越南|\bVN\b|Vietnam|Hanoi|河内/i },
+    { name: '🇵🇭 菲律宾节点', pattern: /菲律宾|\bPH\b|Philippines|Manila|马尼拉/i },
+    { name: '🇮🇩 印尼节点', pattern: /印尼|印度尼西亚|\bID\b|Indonesia|Jakarta|雅加达/i },
 ];
 
 function normalizeRegionOverrides(overrides = []) {
